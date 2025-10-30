@@ -1,0 +1,455 @@
+ inde<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Ohm's Law Calculator - Calculate voltage, current, resistance, and power instantly. Easy-to-use tool for electrical engineering calculations with formulas and examples.">
+    <meta name="keywords" content="ohm's law calculator, voltage calculator, current calculator, resistance calculator, power calculator, electrical engineering, V=IR, electronics calculator">
+    <meta name="author" content="EngineTools.ai">
+    
+    <!-- Open Graph for social sharing -->
+    <meta property="og:title" content="Ohm's Law Calculator - Free Online Tool | EngineTools">
+    <meta property="og:description" content="Calculate voltage, current, resistance, and power using Ohm's Law. Fast, accurate, and free electrical engineering calculator.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://enginetools.ai/electrical/ohms-law-calculator/">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ohm's Law Calculator - EngineTools">
+    <meta name="twitter:description" content="Free online calculator for Ohm's Law - Calculate V, I, R, and P instantly">
+    
+    <title>Ohm's Law Calculator - Free Online Tool | EngineTools</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <a href="../../" class="logo">⚡ EngineTools</a>
+                <nav class="nav-links">
+                    <a href="../../">Home</a>
+                    <a href="../../categories/">Categories</a>
+                    <a href="../../electrical/">Electrical Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Tool Header -->
+            <div class="tool-header">
+                <h1 class="tool-title">⚡ Ohm's Law Calculator</h1>
+                <p class="tool-description">Calculate voltage, current, resistance, and power using Ohm's Law. Enter any two values to find the remaining values instantly.</p>
+            </div>
+
+            <!-- Tool Interface -->
+            <div class="tool-container">
+                <!-- Calculation Mode Selector -->
+                <div class="mode-selector">
+                    <label class="mode-label">What do you want to calculate?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="calcMode" value="all" checked>
+                            <span class="radio-label">Calculate All (Enter any 2 values)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="calcMode" value="voltage">
+                            <span class="radio-label">Voltage (V)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="calcMode" value="current">
+                            <span class="radio-label">Current (I)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="calcMode" value="resistance">
+                            <span class="radio-label">Resistance (R)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="calcMode" value="power">
+                            <span class="radio-label">Power (P)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="input-grid">
+                        <!-- Voltage Input -->
+                        <div class="input-group">
+                            <label for="voltage" class="input-label">
+                                Voltage (V)
+                                <span class="input-hint">Volts</span>
+                            </label>
+                            <div class="input-with-unit">
+                                <input 
+                                    type="number" 
+                                    id="voltage" 
+                                    class="input" 
+                                    placeholder="Enter voltage"
+                                    step="any"
+                                    aria-label="Voltage in Volts">
+                                <span class="unit">V</span>
+                            </div>
+                        </div>
+
+                        <!-- Current Input -->
+                        <div class="input-group">
+                            <label for="current" class="input-label">
+                                Current (I)
+                                <span class="input-hint">Amperes</span>
+                            </label>
+                            <div class="input-with-unit">
+                                <input 
+                                    type="number" 
+                                    id="current" 
+                                    class="input" 
+                                    placeholder="Enter current"
+                                    step="any"
+                                    aria-label="Current in Amperes">
+                                <span class="unit">A</span>
+                            </div>
+                        </div>
+
+                        <!-- Resistance Input -->
+                        <div class="input-group">
+                            <label for="resistance" class="input-label">
+                                Resistance (R)
+                                <span class="input-hint">Ohms</span>
+                            </label>
+                            <div class="input-with-unit">
+                                <input 
+                                    type="number" 
+                                    id="resistance" 
+                                    class="input" 
+                                    placeholder="Enter resistance"
+                                    step="any"
+                                    aria-label="Resistance in Ohms">
+                                <span class="unit">Ω</span>
+                            </div>
+                        </div>
+
+                        <!-- Power Input -->
+                        <div class="input-group">
+                            <label for="power" class="input-label">
+                                Power (P)
+                                <span class="input-hint">Watts</span>
+                            </label>
+                            <div class="input-with-unit">
+                                <input 
+                                    type="number" 
+                                    id="power" 
+                                    class="input" 
+                                    placeholder="Enter power"
+                                    step="any"
+                                    aria-label="Power in Watts">
+                                <span class="unit">W</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Button Section -->
+                <div class="button-section">
+                    <button class="btn btn-primary" onclick="calculate()" aria-label="Calculate result">
+                        <span>⚡</span> Calculate
+                    </button>
+                    <button class="btn btn-secondary" onclick="reset()" aria-label="Reset all fields">
+                        <span>↺</span> Reset
+                    </button>
+                </div>
+
+                <!-- Error Display -->
+                <div id="errorDisplay" class="error-display" style="display: none;"></div>
+
+                <!-- Result Section -->
+                <div class="result-section" id="results" style="display: none;">
+                    <h3 class="result-title">📊 Calculation Results</h3>
+                    
+                    <div class="result-grid">
+                        <!-- Voltage Result -->
+                        <div class="result-card" id="voltageResult">
+                            <div class="result-icon">⚡</div>
+                            <div class="result-content">
+                                <div class="result-label">Voltage</div>
+                                <div class="result-value" id="voltageValue">-</div>
+                                <div class="result-unit">Volts (V)</div>
+                            </div>
+                            <button class="copy-btn" onclick="copyValue('voltage')" aria-label="Copy voltage value">
+                                📋
+                            </button>
+                        </div>
+
+                        <!-- Current Result -->
+                        <div class="result-card" id="currentResult">
+                            <div class="result-icon">🔌</div>
+                            <div class="result-content">
+                                <div class="result-label">Current</div>
+                                <div class="result-value" id="currentValue">-</div>
+                                <div class="result-unit">Amperes (A)</div>
+                            </div>
+                            <button class="copy-btn" onclick="copyValue('current')" aria-label="Copy current value">
+                                📋
+                            </button>
+                        </div>
+
+                        <!-- Resistance Result -->
+                        <div class="result-card" id="resistanceResult">
+                            <div class="result-icon">🎚️</div>
+                            <div class="result-content">
+                                <div class="result-label">Resistance</div>
+                                <div class="result-value" id="resistanceValue">-</div>
+                                <div class="result-unit">Ohms (Ω)</div>
+                            </div>
+                            <button class="copy-btn" onclick="copyValue('resistance')" aria-label="Copy resistance value">
+                                📋
+                            </button>
+                        </div>
+
+                        <!-- Power Result -->
+                        <div class="result-card" id="powerResult">
+                            <div class="result-icon">💡</div>
+                            <div class="result-content">
+                                <div class="result-label">Power</div>
+                                <div class="result-value" id="powerValue">-</div>
+                                <div class="result-unit">Watts (W)</div>
+                            </div>
+                            <button class="copy-btn" onclick="copyValue('power')" aria-label="Copy power value">
+                                📋
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Formula Used -->
+                    <div class="formula-used" id="formulaUsed"></div>
+                </div>
+            </div>
+
+            <!-- How to Use Section -->
+            <div class="info-section">
+                <h2>🎯 How to Use This Calculator</h2>
+                <ol class="instruction-list">
+                    <li><strong>Select calculation mode:</strong> Choose what you want to calculate or select "Calculate All" to find all values.</li>
+                    <li><strong>Enter known values:</strong> Input any two known values (voltage, current, resistance, or power).</li>
+                    <li><strong>Calculate:</strong> Click the "Calculate" button or press Enter to see results.</li>
+                    <li><strong>View results:</strong> All related values will be calculated and displayed with formulas used.</li>
+                    <li><strong>Copy values:</strong> Click the copy button (📋) next to any result to copy it to your clipboard.</li>
+                </ol>
+
+                <div class="tip-box">
+                    <strong>💡 Pro Tip:</strong> You can enter any two values, and the calculator will automatically determine the other two using Ohm's Law relationships.
+                </div>
+            </div>
+
+            <!-- Formula Section -->
+            <div class="info-section">
+                <h2>📐 Ohm's Law Formulas</h2>
+                
+                <div class="formula-grid">
+                    <!-- Basic Ohm's Law -->
+                    <div class="formula-card">
+                        <h3>Basic Ohm's Law</h3>
+                        <div class="formula-box">
+                            <div class="formula">V = I × R</div>
+                            <div class="formula-desc">Voltage = Current × Resistance</div>
+                        </div>
+                        <div class="formula-variants">
+                            <div class="variant">I = V ÷ R</div>
+                            <div class="variant">R = V ÷ I</div>
+                        </div>
+                    </div>
+
+                    <!-- Power Formulas -->
+                    <div class="formula-card">
+                        <h3>Power Calculations</h3>
+                        <div class="formula-box">
+                            <div class="formula">P = V × I</div>
+                            <div class="formula-desc">Power = Voltage × Current</div>
+                        </div>
+                        <div class="formula-variants">
+                            <div class="variant">P = I² × R</div>
+                            <div class="variant">P = V² ÷ R</div>
+                        </div>
+                    </div>
+
+                    <!-- Derived Formulas -->
+                    <div class="formula-card">
+                        <h3>Derived Relationships</h3>
+                        <div class="formula-list">
+                            <div class="formula-item">V = √(P × R)</div>
+                            <div class="formula-item">I = √(P ÷ R)</div>
+                            <div class="formula-item">R = P ÷ I²</div>
+                            <div class="formula-item">R = V² ÷ P</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ohm's Law Triangle -->
+                <div class="triangle-section">
+                    <h3>🔺 Ohm's Law Triangle</h3>
+                    <div class="triangle-container">
+                        <div class="triangle">
+                            <div class="triangle-top">V</div>
+                            <div class="triangle-bottom">
+                                <span>I</span>
+                                <span>×</span>
+                                <span>R</span>
+                            </div>
+                        </div>
+                        <div class="triangle-desc">
+                            <p><strong>How to use the triangle:</strong></p>
+                            <ul>
+                                <li>To find V: Cover V, you get I × R</li>
+                                <li>To find I: Cover I, you get V ÷ R</li>
+                                <li>To find R: Cover R, you get V ÷ I</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Examples Section -->
+            <div class="info-section">
+                <h2>📚 Calculation Examples</h2>
+                
+                <div class="example-grid">
+                    <div class="example-card">
+                        <h4>Example 1: Finding Voltage</h4>
+                        <div class="example-content">
+                            <p><strong>Given:</strong> I = 2A, R = 100Ω</p>
+                            <p><strong>Formula:</strong> V = I × R</p>
+                            <p><strong>Solution:</strong> V = 2 × 100 = 200V</p>
+                            <p><strong>Power:</strong> P = V × I = 200 × 2 = 400W</p>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <h4>Example 2: Finding Current</h4>
+                        <div class="example-content">
+                            <p><strong>Given:</strong> V = 12V, R = 4Ω</p>
+                            <p><strong>Formula:</strong> I = V ÷ R</p>
+                            <p><strong>Solution:</strong> I = 12 ÷ 4 = 3A</p>
+                            <p><strong>Power:</strong> P = V × I = 12 × 3 = 36W</p>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <h4>Example 3: Finding Resistance</h4>
+                        <div class="example-content">
+                            <p><strong>Given:</strong> V = 24V, I = 0.5A</p>
+                            <p><strong>Formula:</strong> R = V ÷ I</p>
+                            <p><strong>Solution:</strong> R = 24 ÷ 0.5 = 48Ω</p>
+                            <p><strong>Power:</strong> P = V × I = 24 × 0.5 = 12W</p>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <h4>Example 4: Finding Power</h4>
+                        <div class="example-content">
+                            <p><strong>Given:</strong> V = 120V, I = 5A</p>
+                            <p><strong>Formula:</strong> P = V × I</p>
+                            <p><strong>Solution:</strong> P = 120 × 5 = 600W</p>
+                            <p><strong>Resistance:</strong> R = V ÷ I = 120 ÷ 5 = 24Ω</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Tools -->
+            <div class="related-tools">
+                <h3>🔗 Related Electrical Tools</h3>
+                <div class="tool-grid">
+                    <a href="../voltage-calculator/" class="tool-card-link">
+                        <div class="tool-card-mini">
+                            <div class="tool-icon">⚡</div>
+                            <div class="tool-name">Voltage Calculator</div>
+                            <div class="tool-desc">Calculate voltage from current and resistance</div>
+                        </div>
+                    </a>
+                    <a href="../current-calculator/" class="tool-card-link">
+                        <div class="tool-card-mini">
+                            <div class="tool-icon">🔌</div>
+                            <div class="tool-name">Current Calculator</div>
+                            <div class="tool-desc">Calculate current from voltage and resistance</div>
+                        </div>
+                    </a>
+                    <a href="../resistance-calculator/" class="tool-card-link">
+                        <div class="tool-card-mini">
+                            <div class="tool-icon">🎚️</div>
+                            <div class="tool-name">Resistance Calculator</div>
+                            <div class="tool-desc">Calculate resistance from voltage and current</div>
+                        </div>
+                    </a>
+                    <a href="../power-calculator/" class="tool-card-link">
+                        <div class="tool-card-mini">
+                            <div class="tool-icon">💡</div>
+                            <div class="tool-name">Power Calculator</div>
+                            <div class="tool-desc">Calculate electrical power consumption</div>
+                        </div>
+                    </a>
+                    <a href="../voltage-divider-calculator/" class="tool-card-link">
+                        <div class="tool-card-mini">
+                            <div class="tool-icon">📊</div>
+                            <div class="tool-name">Voltage Divider</div>
+                            <div class="tool-desc">Calculate voltage division in series circuits</div>
+                        </div>
+                    </a>
+                    <a href="../led-resistor-calculator/" class="tool-card-link">
+                        <div class="tool-card-mini">
+                            <div class="tool-icon">💡</div>
+                            <div class="tool-name">LED Resistor Calculator</div>
+                            <div class="tool-desc">Calculate resistor value for LED circuits</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="info-section">
+                <h2>❓ Frequently Asked Questions</h2>
+                
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h4>What is Ohm's Law?</h4>
+                        <p>Ohm's Law states that the current through a conductor between two points is directly proportional to the voltage across the two points and inversely proportional to the resistance. It's expressed as V = I × R.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h4>When is Ohm's Law applicable?</h4>
+                        <p>Ohm's Law applies to ohmic materials (resistors, wires) at constant temperature. It doesn't apply to non-ohmic devices like diodes, transistors, or components where resistance changes with current or voltage.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h4>Can I use this calculator for AC circuits?</h4>
+                        <p>This calculator is designed for DC circuits. For AC circuits, you need to consider impedance (Z) instead of resistance (R), which includes reactance from capacitors and inductors.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h4>What units should I use?</h4>
+                        <p>Use Volts (V) for voltage, Amperes (A) for current, Ohms (Ω) for resistance, and Watts (W) for power. The calculator will handle conversions automatically.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 EngineTools. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="../../privacy">Privacy Policy</a>
+                    <a href="../../terms">Terms of Service</a>
+                    <a href="../../contact">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
